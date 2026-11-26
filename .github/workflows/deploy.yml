@@ -30,9 +30,6 @@ jobs:
 
       - name: Build
         run: npm run build
-        env:
-          # Project Pages are served from /<repo>/. Use / instead with a custom domain.
-          VITE_BASE: /tessel-landing/
 
       - uses: actions/upload-pages-artifact@v3
         with:

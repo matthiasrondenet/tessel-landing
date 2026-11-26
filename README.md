@@ -20,4 +20,4 @@ npm run build
 
 ## Deploy
 
-`.github/workflows/deploy.yml` builds the site and publishes it to GitHub Pages on pushes to `main`, with `VITE_BASE=/tessel-landing/`. Change it to `/` for a custom domain. Pages must be enabled once under Settings → Pages → Source: GitHub Actions.
+`.github/workflows/deploy.yml` builds the site and publishes it to GitHub Pages on pushes to `main`. The site is served at the root of the custom domain `tessel.yasd.io` (set under Settings → Pages), so Vite keeps its default base `/`. To serve it from `github.io/<repo>/` instead, build with `VITE_BASE=/<repo>/`. Pages must be enabled once under Settings → Pages → Source: GitHub Actions.
