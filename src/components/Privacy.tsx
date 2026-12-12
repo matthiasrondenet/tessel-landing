@@ -13,20 +13,9 @@ import type { Icon } from '@phosphor-icons/react';
 import { BASE, ISSUES_URL } from '../constants.ts';
 import { useI18n } from '../i18n.tsx';
 import { Layout } from './Layout.tsx';
+import { Rich } from './Rich.tsx';
 
 const SUMMARY_ICONS: Icon[] = [CloudSlashIcon, ShareNetworkIcon, HardDrivesIcon];
-
-// "Label :: text" renders the label in bold.
-const renderItem = (item: string) => {
-  const sep = item.indexOf(' :: ');
-  return sep === -1 ? (
-    item
-  ) : (
-    <>
-      <strong>{item.slice(0, sep)}</strong> : {item.slice(sep + 4)}
-    </>
-  );
-};
 
 export const Privacy: React.FC = () => {
   const { lang, t, setLang } = useI18n();
@@ -100,8 +89,10 @@ export const Privacy: React.FC = () => {
                 {b.intro && <p>{b.intro}</p>}
                 {b.items && (
                   <ul>
-                    {b.items.map((item) => (
-                      <li key={item}>{renderItem(item)}</li>
+                    {b.items.map((item, i) => (
+                      <li key={i}>
+                        <Rich text={item} />
+                      </li>
                     ))}
                   </ul>
                 )}

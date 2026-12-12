@@ -15,12 +15,13 @@ interface Faq {
   answer: string;
 }
 
+export type RichText = string | (string | { strong: string })[];
+
 interface PolicyBlock {
   id: string;
   title: string;
   intro?: string;
-  // "Label :: text" renders the label in bold.
-  items?: string[];
+  items?: RichText[];
   text?: string;
 }
 
@@ -325,10 +326,19 @@ const fr: Copy = {
       intro:
         'Pour fonctionner, Tessel enregistre les informations que vous saisissez dans une base de données locale, sur votre appareil :',
       items: [
-        'Clients et missions :: noms de clients, intitulés de mission, TJM, taux de TVA, dates de début et de fin, jours habituels sur site, délais de paiement.',
-        'Saisies journalières :: pour chaque jour, le type de chaque demi-journée (mission, formation, congé, jour férié…), sur site ou remote, et la note éventuelle.',
-        'Factures :: numéros, dates d’émission, montants et statut de paiement.',
-        'Réglages :: langue, unité de suivi, pays des jours fériés, début de l’exercice fiscal.',
+        [
+          { strong: 'Clients et missions' },
+          ' : noms de clients, intitulés de mission, TJM, taux de TVA, dates de début et de fin, jours habituels sur site, délais de paiement.',
+        ],
+        [
+          { strong: 'Saisies journalières' },
+          ' : pour chaque jour, le type de chaque demi-journée (mission, formation, congé, jour férié…), sur site ou remote, et la note éventuelle.',
+        ],
+        [{ strong: 'Factures' }, ' : numéros, dates d’émission, montants et statut de paiement.'],
+        [
+          { strong: 'Réglages' },
+          ' : langue, unité de suivi, pays des jours fériés, début de l’exercice fiscal.',
+        ],
       ],
       text: 'Ces données ne quittent pas votre appareil, sauf si vous les exportez ou si vous activez la sauvegarde en ligne décrite ci-dessous.',
     },
@@ -600,10 +610,22 @@ const en: Copy = {
       title: 'Data the app handles',
       intro: 'To work, Tessel stores the information you enter in a local database on your device:',
       items: [
-        'Clients and missions :: client names, mission titles, daily rates, VAT rates, start and end dates, usual on-site weekdays, payment terms.',
-        'Day entries :: for each day, the type of each half-day (mission, training, leave, holiday…), on-site or remote, and any note you write.',
-        'Invoices :: invoice numbers, issue dates, amounts, and whether they have been paid.',
-        'Settings :: language, tracking unit, public-holiday country, fiscal-year start.',
+        [
+          { strong: 'Clients and missions' },
+          ' : client names, mission titles, daily rates, VAT rates, start and end dates, usual on-site weekdays, payment terms.',
+        ],
+        [
+          { strong: 'Day entries' },
+          ' : for each day, the type of each half-day (mission, training, leave, holiday…), on-site or remote, and any note you write.',
+        ],
+        [
+          { strong: 'Invoices' },
+          ' : invoice numbers, issue dates, amounts, and whether they have been paid.',
+        ],
+        [
+          { strong: 'Settings' },
+          ' : language, tracking unit, public-holiday country, fiscal-year start.',
+        ],
       ],
       text: 'This data never leaves your device unless you export it yourself or turn on the online backup described below.',
     },
