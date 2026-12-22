@@ -4,6 +4,10 @@ One-page site (French and English) for the Tessel app, built from the Claude Des
 
 The language follows the browser (French if any `navigator.languages` entry starts with `fr`, English otherwise). The header button switches it and remembers the choice in `localStorage`. All copy lives in `src/i18n.tsx`.
 
+## The name
+
+“Tessel” comes from *tessera* (in French, *tesselle*), one of the small tiles that make up a mosaic. In the app, each half-day is a tile, and together they make up the month. Hence the tagline “Your time, tile by tile” (“Votre temps, tuile par tuile”).
+
 ## Development
 
 ```bash
