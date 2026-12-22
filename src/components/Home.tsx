@@ -1,6 +1,5 @@
 import React from 'react';
 import {
-  AppleLogoIcon,
   ArrowRightIcon,
   BriefcaseIcon,
   CalendarBlankIcon,
@@ -59,10 +58,6 @@ export const Home: React.FC = () => {
               <p className="hero__lead">{t.heroText}</p>
               <div className="hero__stores" id="download">
                 <PlayStoreButton />
-                <span className="store-later">
-                  <AppleLogoIcon size={20} aria-hidden="true" />
-                  {t.iosLater}
-                </span>
               </div>
               <ul className="checks">
                 {t.heroChecks.map((check, i) => {

@@ -44,7 +44,6 @@ export interface Copy {
   getItOn: string;
   playStore: string;
   soon: string;
-  iosLater: string;
   heroChecks: string[];
 
   // Phone mock
@@ -144,7 +143,6 @@ const fr: Copy = {
   getItOn: 'Disponible sur',
   playStore: 'Google Play',
   soon: 'bientôt',
-  iosLater: 'iOS · plus tard',
   heroChecks: ['Sans inscription', 'Fonctionne hors ligne', 'English & Français'],
 
   mockDate: 'Vendredi 25',
@@ -269,7 +267,7 @@ const fr: Copy = {
     {
       question: 'Peut-on suivre des demi-journées, ou des heures ?',
       answer:
-        'Des demi-journées et des journées entières pour l’instant. Le suivi horaire est prévu.',
+        'Des demi-journées et des journées entières uniquement. Le suivi horaire n’est pas prévu.',
     },
     {
       question: 'Connaît-il les jours fériés ?',
@@ -278,7 +276,7 @@ const fr: Copy = {
     },
     {
       question: 'Existe-t-il une version iPhone ?',
-      answer: 'Tessel sort d’abord sur Android. iOS viendra plus tard.',
+      answer: 'Pas pour l’instant. Tessel est conçu pour Android.',
     },
   ],
 
@@ -435,7 +433,6 @@ const en: Copy = {
   getItOn: 'Get it on',
   playStore: 'Google Play',
   soon: 'soon',
-  iosLater: 'iOS · coming later',
   heroChecks: ['No sign-up', 'Works offline', 'English & Français'],
 
   mockDate: 'Friday 25',
@@ -554,7 +551,7 @@ const en: Copy = {
     },
     {
       question: 'Can I track half-days, or hours?',
-      answer: 'Half-days and full days today. Hourly tracking is planned.',
+      answer: 'Half-days and full days only. Hourly tracking isn’t planned.',
     },
     {
       question: 'Does it know public holidays?',
@@ -563,7 +560,7 @@ const en: Copy = {
     },
     {
       question: 'Is there an iPhone version?',
-      answer: 'Tessel launches on Android first. iOS will come later.',
+      answer: 'Not for now. Tessel is built for Android.',
     },
   ],
 
