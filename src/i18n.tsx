@@ -367,7 +367,7 @@ const fr: Copy = {
       items: [
         [
           { strong: 'Hébergeur' },
-          ' : le serveur et sa base de données sont hébergés chez Railway, qui agit comme sous-traitant, en Europe de l’Ouest.',
+          ' : le serveur et sa base de données sont hébergés chez Railway, qui agit comme sous-traitant, dans l’Union européenne (Amsterdam, Pays-Bas).',
         ],
         [
           { strong: 'Journaux techniques' },
@@ -708,7 +708,7 @@ const en: Copy = {
       items: [
         [
           { strong: 'Host' },
-          ': the server and its database are hosted by Railway, acting as our processor, in Western Europe.',
+          ': the server and its database are hosted by Railway, acting as our processor, in the European Union (Amsterdam, Netherlands).',
         ],
         [
           { strong: 'Technical logs' },
