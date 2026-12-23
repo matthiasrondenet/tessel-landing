@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import {
   ArrowLeftIcon,
   CalendarCheckIcon,
@@ -8,6 +8,7 @@ import {
   HardDrivesIcon,
   ShareNetworkIcon,
   TranslateIcon,
+  TrashIcon,
 } from '@phosphor-icons/react';
 import type { Icon } from '@phosphor-icons/react';
 import { BASE, CONTACT_EMAIL } from '../constants.ts';
@@ -20,6 +21,12 @@ const SUMMARY_ICONS: Icon[] = [CloudSlashIcon, ShareNetworkIcon, HardDrivesIcon]
 export const Privacy: React.FC = () => {
   const { lang, t, setLang } = useI18n();
   const other = lang === 'fr' ? 'en' : 'fr';
+
+  // The sections only exist once React has rendered, so the browser may have looked for the anchor too early.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
+  }, []);
 
   return (
     <Layout>
@@ -48,6 +55,10 @@ export const Privacy: React.FC = () => {
                 {t.policyOtherLang}
               </a>
             </div>
+            <a className="mailbox policy-head__delete" href="#delete">
+              <TrashIcon size={18} aria-hidden="true" />
+              {t.policyDeleteLink}
+            </a>
             <div className="summary">
               {t.policySummary.map((s, i) => {
                 const Ico = SUMMARY_ICONS[i] ?? HardDrivesIcon;
@@ -81,7 +92,11 @@ export const Privacy: React.FC = () => {
 
           <article className="policy__main">
             {t.policyBlocks.map((b, i) => (
-              <section key={b.id} id={b.id} className="block">
+              <section
+                key={b.id}
+                id={b.id}
+                className={b.id === 'delete' ? 'block block--highlight' : 'block'}
+              >
                 <h2>
                   <span className="mono">{String(i + 1).padStart(2, '0')}</span>
                   {b.title}

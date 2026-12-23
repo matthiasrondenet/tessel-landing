@@ -1255,6 +1255,20 @@ section[id] {
   text-decoration: none;
 }
 
+.policy-head__delete {
+  box-shadow: 0 0 0 1px var(--color-accent);
+}
+.block.block--highlight {
+  margin: 16px 0;
+  padding: 24px 20px;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: 0 0 0 1px var(--color-accent);
+}
+.block--highlight .mailbox {
+  background: var(--color-bg);
+}
+
 /* ── Motion ───────────────────────────────────────── */
 @keyframes fill {
   0%,

@@ -119,6 +119,7 @@ export interface Copy {
   policyOtherLang: string;
   policySummary: { label: string; value: string; text: string }[];
   policyToc: string;
+  policyDeleteLink: string;
   policyBlocks: PolicyBlock[];
   policyContactLabel: string;
 }
@@ -312,6 +313,7 @@ const fr: Copy = {
     },
   ],
   policyToc: 'Sur cette page',
+  policyDeleteLink: 'Supprimer votre compte et vos données',
   policyBlocks: [
     {
       id: 'who',
@@ -654,6 +656,7 @@ const en: Copy = {
     },
   ],
   policyToc: 'On this page',
+  policyDeleteLink: 'Delete your account and data',
   policyBlocks: [
     {
       id: 'who',
@@ -667,19 +670,19 @@ const en: Copy = {
       items: [
         [
           { strong: 'Clients and missions' },
-          ' : client names and colours, how each client is invoiced, mission titles, daily rates, VAT rates, start and end dates, usual on-site weekdays.',
+          ': client names and colours, how each client is invoiced, mission titles, daily rates, VAT rates, start and end dates, usual on-site weekdays.',
         ],
         [
           { strong: 'Day entries' },
-          ' : for each day, the type of each half-day (mission, training, leave, holiday…), on-site or remote, and any note you write.',
+          ': for each day, the type of each half-day (mission, training, leave, holiday…), on-site or remote, and any note you write.',
         ],
         [
           { strong: 'Invoices' },
-          ' : invoice numbers, billed month, issue dates, amounts, VAT rates, and whether they have been paid.',
+          ': invoice numbers, billed month, issue dates, amounts, VAT rates, and whether they have been paid.',
         ],
         [
           { strong: 'Settings' },
-          ' : language, tracking unit, public-holiday country, fiscal-year start and reminder preferences.',
+          ': language, tracking unit, public-holiday country, fiscal-year start and reminder preferences.',
         ],
       ],
       text: 'This data stays on your device unless you export it, turn on the online backup, or your phone’s Android backup copies it (see below).',
@@ -705,15 +708,15 @@ const en: Copy = {
       items: [
         [
           { strong: 'Host' },
-          ' : the server and its database are hosted by Railway, acting as our processor, in Western Europe.',
+          ': the server and its database are hosted by Railway, acting as our processor, in Western Europe.',
         ],
         [
           { strong: 'Technical logs' },
-          ' : Railway records the IP address and client type of each request and keeps them for 3 days on our current plan. The IP address is also used to limit abuse. Our server writes no per-request log.',
+          ': Railway records the IP address and client type of each request and keeps them for 3 days on our current plan. The IP address is also used to limit abuse. Our server writes no per-request log.',
         ],
         [
           { strong: 'Safety copies' },
-          ' : the server database is copied every day, encrypted, to storage that we run ourselves. These copies are kept for about 30 days.',
+          ': the server database is copied every day, encrypted, to storage that we run ourselves. These copies are kept for about 30 days.',
         ],
       ],
     },
@@ -755,27 +758,27 @@ const en: Copy = {
       items: [
         [
           { strong: 'In the app' },
-          ' : open Settings › Backup & sync, tap “Delete online backup” and confirm. The data on the phone is kept. If the phone is no longer syncing, first use “Restore from a recovery code”.',
+          ': open Settings › Backup & sync, tap “Delete online backup” and confirm. The data on the phone is kept. If the phone is no longer syncing, first use “Restore from a recovery code”.',
         ],
         [
           { strong: 'Everything at once' },
-          ' : Settings › Data › “Erase the data on this phone”, then “Erase phone and online backup”.',
+          ': Settings › Data › “Erase the data on this phone”, then “Erase phone and online backup”.',
         ],
         [
           { strong: 'Without the app' },
-          ' : email tessel@yasd.io, ask for deletion and give your recovery code. Only send that code for a deletion. We delete the account, then your email once the request is handled.',
+          ': email tessel@yasd.io, ask for deletion and give your recovery code. Only send that code for a deletion. We delete the account, then your email once the request is handled.',
         ],
         [
           { strong: 'Without the code' },
-          ' : we cannot verify that an account is yours, so we do not delete it. A client name is not proof.',
+          ': we cannot verify that an account is yours, so we do not delete it. A client name is not proof.',
         ],
         [
           { strong: 'What is deleted' },
-          ' : the account and every synced record (clients, missions, day entries, invoices, settings), including items you had already deleted in the app.',
+          ': the account and every synced record (clients, missions, day entries, invoices, settings), including items you had already deleted in the app.',
         ],
         [
           { strong: 'What remains' },
-          ' : encrypted safety copies for about 30 days; the host’s logs for 3 days; the data on your phone, the Android backup in your Google account and the files you exported, which stay in your hands.',
+          ': encrypted safety copies for about 30 days; the host’s logs for 3 days; the data on your phone, the Android backup in your Google account and the files you exported, which stay in your hands.',
         ],
       ],
       text: 'Without the online backup, we hold none of this data: erase what is on the phone in Settings › Data, or uninstall the app.',
@@ -822,7 +825,7 @@ const detectLang = (): Lang => {
     // Storage can be blocked; fall through to the browser language.
   }
   const languages = navigator.languages.length > 0 ? navigator.languages : [navigator.language];
-  return languages.some((l) => l.toLowerCase().startsWith('fr')) ? 'fr' : 'en';
+  return languages.some((l) => l.toLowerCase().startsWith('fr')) ? 'fr': 'en';
 };
 
 interface I18n {
@@ -859,7 +862,7 @@ export const I18nProvider: React.FC<{ page: Page; children: React.ReactNode }> =
   }, []);
 
   const toggle = useCallback(() => {
-    setLang(lang === 'fr' ? 'en' : 'fr');
+    setLang(lang === 'fr' ? 'en': 'fr');
   }, [lang, setLang]);
 
   const value = useMemo(() => ({ lang, t, setLang, toggle }), [lang, t, setLang, toggle]);
