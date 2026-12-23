@@ -439,8 +439,12 @@ const fr: Copy = {
           { strong: 'Ce qui reste' },
           ' : les copies de secours chiffrées pendant environ 30 jours ; les journaux de l’hébergeur pendant 3 jours ; les données de votre téléphone, la sauvegarde Android de votre compte Google et les fichiers que vous avez exportés, qui restent entre vos mains.',
         ],
+        [
+          { strong: 'Restauration d’une copie de secours' },
+          ' : pour une demande reçue par e-mail, nous gardons l’identifiant aléatoire du compte et la date de suppression tant qu’une copie de secours peut le contenir (environ 30 jours), afin de le supprimer à nouveau si une copie est restaurée. La restauration d’une copie peut faire réapparaître un compte supprimé depuis d’une autre façon, par exemple dans l’app : supprimez-le alors à nouveau avec votre code de récupération, dans l’app ou par e-mail.',
+        ],
       ],
-      text: 'Sans sauvegarde en ligne, nous ne détenons aucune de ces données : effacez celles du téléphone dans Réglages › Données, ou désinstallez l’app.',
+      text: 'Sans sauvegarde en ligne, nous ne détenons aucune de ces données : effacez celles du téléphone dans Réglages › Données, ou désinstallez l’app. Si la sauvegarde Android est activée, une réinstallation peut les restaurer : désactivez-la ou supprimez cette sauvegarde dans les réglages du téléphone.',
     },
     {
       id: 'kids',
@@ -780,8 +784,12 @@ const en: Copy = {
           { strong: 'What remains' },
           ': encrypted safety copies for about 30 days; the host’s logs for 3 days; the data on your phone, the Android backup in your Google account and the files you exported, which stay in your hands.',
         ],
+        [
+          { strong: 'Restoring a safety copy' },
+          ': for a request received by email, we keep the random account id and the deletion date for as long as a safety copy may hold the account (about 30 days), so that we can delete it again if a copy is restored. Restoring a copy may bring back an account deleted since then in another way, for example in the app: delete it again with your recovery code, in the app or by email.',
+        ],
       ],
-      text: 'Without the online backup, we hold none of this data: erase what is on the phone in Settings › Data, or uninstall the app.',
+      text: 'Without the online backup, we hold none of this data: erase what is on the phone in Settings › Data, or uninstall the app. If Android backup is on, reinstalling may bring the data back: turn it off or delete that backup in your phone’s settings.',
     },
     {
       id: 'kids',
