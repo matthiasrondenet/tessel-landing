@@ -1,6 +1,6 @@
 import React from 'react';
 import { DownloadSimpleIcon } from '@phosphor-icons/react';
-import { BASE, DEVELOPER, ISSUES_URL } from '../constants.ts';
+import { BASE, CONTACT_EMAIL, DEVELOPER } from '../constants.ts';
 import { useI18n } from '../i18n.tsx';
 import { Logo } from './Logo.tsx';
 
@@ -50,7 +50,7 @@ export const Layout: React.FC<{ children: React.ReactNode }> = ({ children }) =>
             </span>
           </span>
           <a href={`${BASE}privacy/`}>{t.privacyPolicy}</a>
-          <a href={ISSUES_URL}>{t.contact}</a>
+          <a href={`mailto:${CONTACT_EMAIL}`}>{t.contact}</a>
           <a href={`${BASE}#download`}>{t.playStore}</a>
         </div>
       </footer>

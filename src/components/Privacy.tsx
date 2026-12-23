@@ -10,7 +10,7 @@ import {
   TranslateIcon,
 } from '@phosphor-icons/react';
 import type { Icon } from '@phosphor-icons/react';
-import { BASE, ISSUES_URL } from '../constants.ts';
+import { BASE, CONTACT_EMAIL } from '../constants.ts';
 import { useI18n } from '../i18n.tsx';
 import { Layout } from './Layout.tsx';
 import { Rich } from './Rich.tsx';
@@ -97,8 +97,8 @@ export const Privacy: React.FC = () => {
                   </ul>
                 )}
                 {b.text && <p>{b.text}</p>}
-                {b.id === 'contact' && (
-                  <a className="mailbox" href={ISSUES_URL}>
+                {(b.id === 'contact' || b.id === 'delete') && (
+                  <a className="mailbox" href={`mailto:${CONTACT_EMAIL}`}>
                     <EnvelopeSimpleIcon size={18} aria-hidden="true" />
                     {t.policyContactLabel}
                   </a>

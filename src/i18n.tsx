@@ -139,7 +139,7 @@ const fr: Copy = {
   heroLine1: 'Votre temps,',
   heroLine2: 'tuile par tuile.',
   heroText:
-    'Saisissez chaque journée en un geste, voyez exactement ce qu’il faut facturer en fin de mois et gardez toutes vos missions au même endroit. Sans compte. Vos données restent sur votre téléphone.',
+    'Saisissez chaque journée en un geste, voyez exactement ce qu’il faut facturer en fin de mois et gardez toutes vos missions au même endroit. Sans compte. Vos données restent sur votre téléphone, la sauvegarde en ligne est optionnelle.',
   getItOn: 'Disponible sur',
   playStore: 'Google Play',
   soon: 'bientôt',
@@ -168,7 +168,7 @@ const fr: Copy = {
   stats: [
     { title: '1 tap', text: 'pour saisir un jour habituel, prérempli depuis votre mission' },
     { title: '3 taps', text: 'pour enregistrer la facture du mois, numéro compris' },
-    { title: '0 compte', text: 'rien à créer, rien envoyé à un serveur' },
+    { title: '0 compte', text: 'rien à créer, rien envoyé à nos serveurs sans la sauvegarde optionnelle' },
   ],
 
   featuresEyebrow: 'Ce que fait Tessel',
@@ -186,7 +186,7 @@ const fr: Copy = {
     },
     {
       title: 'Sachez ce qu’il faut facturer',
-      text: 'Jours × TJM, TVA comprise, prochain numéro de facture prêt. Suivez les factures impayées et en retard jusqu’au paiement.',
+      text: 'Jours × TJM, TVA comprise, prochain numéro de facture prêt. Suivez les factures impayées jusqu’au paiement.',
     },
     {
       title: 'Deux clients en même temps ? Aucun souci.',
@@ -236,7 +236,7 @@ const fr: Copy = {
   privacyEyebrow: 'Privé par conception',
   privacyTitle: 'Vos tarifs et vos clients ne regardent personne.',
   privacyText:
-    'Tessel garde tout dans une base de données sur votre téléphone. Pas de compte requis, pas de pistage. Vous décidez quand quelque chose quitte l’appareil : en exportant vous-même, ou en activant la sauvegarde en ligne optionnelle, désactivée par défaut et protégée par un simple code de récupération.',
+    'Tessel garde tout dans une base de données sur votre téléphone. Pas de compte requis, pas de pistage. Rien ne nous parvient sans que vous activiez la sauvegarde en ligne optionnelle, désactivée par défaut et protégée par un code de récupération. Vous pouvez aussi exporter vos fichiers, et la sauvegarde Android de votre téléphone peut inclure les données de l’app.',
   privacyLink: 'Lire la politique de confidentialité',
   privacyCards: [
     { title: 'Stocké sur l’appareil', text: 'Base locale, fonctionne hors ligne' },
@@ -262,7 +262,7 @@ const fr: Copy = {
     {
       question: 'Que se passe-t-il si je change de téléphone ?',
       answer:
-        'Vos données vivent sur votre appareil. Activez la sauvegarde dans les réglages pour obtenir un code de récupération, puis saisissez-le sur le nouveau téléphone. Sinon, exportez un CSV avant de changer, ou appuyez-vous sur la sauvegarde Android si elle est activée.',
+        'Vos données vivent sur votre appareil. Activez la sauvegarde dans les réglages pour obtenir un code de récupération, puis saisissez-le sur le nouveau téléphone. Sinon, exportez vos fichiers CSV avant de changer puis importez-les. La sauvegarde Android, si elle est activée, peut aussi restaurer vos données, mais jamais le code de récupération.',
     },
     {
       question: 'Peut-on suivre des demi-journées, ou des heures ?',
@@ -287,28 +287,28 @@ const fr: Copy = {
 
   policyDocumentTitle: 'Politique de confidentialité — Tessel',
   policyDescription:
-    'Politique de confidentialité de Tessel : rien n’est collecté, tout reste sur votre téléphone sauf si vous activez la sauvegarde optionnelle.',
+    'Politique de confidentialité de Tessel : ce que l’app garde sur votre téléphone, ce que contient la sauvegarde optionnelle et comment supprimer votre compte et vos données.',
   policyBack: 'Retour à l’accueil',
   policyKicker: 'Mentions légales',
   policyTitle: 'Politique de confidentialité',
-  policyEffective: 'En vigueur depuis le 6 novembre 2026',
+  policyEffective: 'En vigueur depuis le 23 décembre 2026',
   policyApplies: 'S’applique à l’app Android Tessel et à ce site',
   policyOtherLang: 'English version',
   policySummary: [
     {
       label: 'Collecté',
       value: 'Rien par défaut',
-      text: 'Nous ne recevons aucune donnée tant que vous n’activez pas la sauvegarde.',
+      text: 'L’app ne nous envoie rien tant que vous n’activez pas la sauvegarde en ligne.',
     },
     {
       label: 'Partagé',
-      value: 'Avec personne',
-      text: 'Ni pub, ni analytics, ni SDK tiers.',
+      value: 'Ni vendu, ni partagé',
+      text: 'Notre hébergeur stocke la sauvegarde pour notre compte. Aucun SDK de publicité, d’analyse ou de rapport de plantage.',
     },
     {
       label: 'Stocké',
       value: 'Sur votre téléphone',
-      text: 'Effacez tout en désinstallant l’app.',
+      text: 'Et dans la sauvegarde en ligne si vous l’activez. Désinstaller l’app ne la supprime pas.',
     },
   ],
   policyToc: 'Sur cette page',
@@ -316,7 +316,7 @@ const fr: Copy = {
     {
       id: 'who',
       title: 'Qui sommes-nous',
-      text: 'Tessel est développé et publié par YASD (« nous »). Nous sommes responsables de cette politique et de l’app Tessel.',
+      text: 'Tessel est développé et publié par YASD (« nous »). YASD est responsable du traitement des données décrit ici. Contact : tessel@yasd.io.',
     },
     {
       id: 'data',
@@ -326,19 +326,22 @@ const fr: Copy = {
       items: [
         [
           { strong: 'Clients et missions' },
-          ' : noms de clients, intitulés de mission, TJM, taux de TVA, dates de début et de fin, jours habituels sur site, délais de paiement.',
+          ' : noms et couleurs des clients, mode de facturation, intitulés de mission, TJM, taux de TVA, dates de début et de fin, jours habituels sur site.',
         ],
         [
           { strong: 'Saisies journalières' },
           ' : pour chaque jour, le type de chaque demi-journée (mission, formation, congé, jour férié…), sur site ou remote, et la note éventuelle.',
         ],
-        [{ strong: 'Factures' }, ' : numéros, dates d’émission, montants et statut de paiement.'],
+        [
+          { strong: 'Factures' },
+          ' : numéros, mois facturé, dates d’émission, montants, taux de TVA et statut de paiement.',
+        ],
         [
           { strong: 'Réglages' },
-          ' : langue, unité de suivi, pays des jours fériés, début de l’exercice fiscal.',
+          ' : langue, unité de suivi, pays des jours fériés, début de l’exercice fiscal et préférences de rappel.',
         ],
       ],
-      text: 'Ces données ne quittent pas votre appareil, sauf si vous les exportez ou si vous activez la sauvegarde en ligne décrite ci-dessous.',
+      text: 'Ces données restent sur votre appareil, sauf si vous les exportez, si vous activez la sauvegarde en ligne ou si la sauvegarde Android de votre téléphone les copie (voir ci-dessous).',
     },
     {
       id: 'backup-sync',
@@ -346,12 +349,33 @@ const fr: Copy = {
       intro:
         'La sauvegarde en ligne est désactivée par défaut. Si vous l’activez dans Réglages › Sauvegarde et synchro :',
       items: [
-        'Un compte est créé sans e-mail ni mot de passe. Il est identifié par un code de récupération que l’app vous affiche et conserve dans le trousseau sécurisé de l’appareil. Côté serveur, ce code n’est stocké que sous forme hachée.',
-        'Vos clients, missions, saisies journalières, factures et réglages sont envoyés à notre serveur afin d’être restaurés sur un autre téléphone. Aucune autre donnée n’est transmise.',
+        'Un compte est créé sans nom, e-mail ni mot de passe. Il est identifié par un code de récupération que l’app vous affiche et conserve dans le trousseau sécurisé de l’appareil. Côté serveur, ce code n’est stocké que sous forme hachée.',
+        'Sont conservés sur le serveur : un identifiant de compte aléatoire, sa date de création, le code haché, vos clients, missions, saisies journalières avec leurs notes, factures et réglages (les rappels ne sont pas synchronisés), ainsi que les dates de modification et de suppression nécessaires à la synchronisation.',
+        'L’app envoie aussi votre code de récupération pour ouvrir ou renouveler une session, changer de code ou supprimer la sauvegarde, ainsi qu’un jeton de session. Comme pour toute connexion, le serveur voit votre adresse IP et le type de client utilisé.',
+        'Les échanges avec le serveur sont chiffrés en transit (HTTPS). La sauvegarde n’est pas chiffrée de bout en bout : en tant qu’opérateur, nous avons techniquement accès à son contenu.',
+        'Un élément supprimé dans l’app (saisie, mission, facture…) reste dans la sauvegarde en ligne, marqué comme supprimé, jusqu’à la suppression de cette sauvegarde.',
+        'La sauvegarde est conservée tant que vous ne la supprimez pas : elle n’expire pas en cas d’inactivité.',
         'Sans votre code de récupération, nous ne pouvons pas rétablir l’accès à votre sauvegarde.',
-        'Vous pouvez à tout moment supprimer la sauvegarde en ligne depuis l’app : toutes les copies synchronisées sont alors effacées du serveur, et les données de votre téléphone sont conservées.',
       ],
-      text: 'Nous n’utilisons ces données que pour assurer la sauvegarde et la synchronisation. Nous ne les vendons pas, ne les louons pas et ne les partageons pas.',
+      text: 'Nous n’utilisons ces données que pour assurer la sauvegarde et la synchronisation. Nous ne les vendons pas et ne les louons pas.',
+    },
+    {
+      id: 'hosting',
+      title: 'Hébergement, journaux et copies de secours',
+      items: [
+        [
+          { strong: 'Hébergeur' },
+          ' : le serveur et sa base de données sont hébergés chez Railway, qui agit comme sous-traitant, en Europe de l’Ouest.',
+        ],
+        [
+          { strong: 'Journaux techniques' },
+          ' : Railway enregistre l’adresse IP et le type de client de chaque requête, et les conserve 3 jours avec notre offre actuelle. L’adresse IP sert aussi à limiter les abus. Notre serveur n’écrit pas de journal de chaque requête.',
+        ],
+        [
+          { strong: 'Copies de secours' },
+          ' : la base du serveur est copiée chaque jour, chiffrée, sur un stockage que nous exploitons nous-mêmes. Ces copies sont conservées environ 30 jours.',
+        ],
+      ],
     },
     {
       id: 'not',
@@ -359,30 +383,62 @@ const fr: Copy = {
       items: [
         'Aucun compte, e-mail ou mot de passe n’est exigé pour utiliser l’app.',
         'Aucune publicité, aucun identifiant publicitaire.',
-        'Aucun outil d’analyse, de rapport de plantage ou de pistage n’est inclus.',
-        'Nous ne vendons, ne louons et ne partageons vos données avec personne.',
+        'Aucun SDK de publicité, d’analyse ou de rapport de plantage, aucun pistage.',
+        'Nous ne vendons ni ne louons vos données, et nous ne les partageons pas à d’autres fins que l’hébergement décrit ci-dessus.',
         'Les jours fériés sont calculés sur l’appareil ; aucune requête réseau n’est faite pour cela.',
       ],
     },
     {
       id: 'export',
       title: 'Exports et partage',
-      text: 'Vous pouvez exporter vos saisies en CSV ou en relevé PDF. Les exports sont créés sur votre appareil puis confiés au menu de partage d’Android. La suite (e-mail, Google Drive, autre app) relève de votre choix, et la politique de confidentialité de la destination s’applique.',
+      text: 'Vous pouvez exporter vos données en trois fichiers CSV, ou un relevé en PDF. Les exports sont créés sur votre appareil, puis enregistrés dans le dossier de votre choix ou confiés au menu de partage d’Android. La suite (e-mail, Google Drive, autre app) relève de votre choix, et la politique de confidentialité de la destination s’applique. L’app ne lit que les fichiers que vous choisissez d’importer.',
     },
     {
       id: 'device-backup',
       title: 'Sauvegarde Android',
-      text: 'Si la sauvegarde Android est activée dans les réglages de votre téléphone, Android peut inclure les données de Tessel dans la sauvegarde de votre compte Google afin de les restaurer sur un nouvel appareil. Cette sauvegarde est gérée par Google et peut être désactivée dans Paramètres › Système › Sauvegarde.',
+      items: [
+        'Si la sauvegarde Android est activée sur votre téléphone, Android peut copier les données et réglages de Tessel dans la sauvegarde de votre compte Google, ou les transférer vers un nouvel appareil. Cette sauvegarde est gérée par Google et se désactive dans les réglages de sauvegarde du téléphone.',
+        'Elle ne contient jamais le code de récupération ni le jeton de session.',
+        'Sur un nouveau téléphone, si vous utilisiez la sauvegarde en ligne, saisissez votre code avec « Restaurer avec un code de récupération » pour vous y reconnecter. « Activer la sauvegarde » créerait un second compte et laisserait l’ancien sur le serveur.',
+      ],
     },
     {
       id: 'perms',
       title: 'Autorisations',
-      text: 'Tessel ne demande aucune autorisation spéciale. Il n’accède ni à votre position, ni à vos contacts, ni à l’appareil photo, ni au micro, ni à vos fichiers au-delà de ceux que vous choisissez de partager.',
+      text: 'Tessel utilise l’accès à Internet et à l’état du réseau pour la sauvegarde en ligne, les notifications (demandées quand vous activez un rappel) et le démarrage du téléphone pour reprogrammer ces rappels. Les rappels sont créés sur l’appareil : aucun serveur ne les envoie. L’app n’accède ni à votre position, ni à vos contacts, ni à l’appareil photo, ni au micro.',
     },
     {
       id: 'delete',
-      title: 'Supprimer vos données',
-      text: 'Vos données sont sur votre appareil, vous gardez la main. Vous pouvez supprimer des saisies, missions et factures dans l’app, supprimer la sauvegarde en ligne depuis les réglages, ou désinstaller l’app, ce qui efface toutes ses données locales.',
+      title: 'Supprimer votre compte et vos données',
+      intro:
+        'Le « compte » Tessel est la sauvegarde en ligne. Ni la désinstallation de l’app, ni « Arrêter la synchro sur ce téléphone », ni l’effacement de ce seul téléphone ne la suppriment.',
+      items: [
+        [
+          { strong: 'Dans l’app' },
+          ' : ouvrez Réglages › Sauvegarde et synchro, touchez « Supprimer la sauvegarde en ligne » et confirmez. Les données du téléphone sont conservées. Si le téléphone n’est plus synchronisé, utilisez d’abord « Restaurer avec un code de récupération ».',
+        ],
+        [
+          { strong: 'Tout supprimer d’un coup' },
+          ' : Réglages › Données › « Effacer les données de ce téléphone », puis « Effacer le téléphone et la sauvegarde ».',
+        ],
+        [
+          { strong: 'Sans l’app' },
+          ' : écrivez à tessel@yasd.io en demandant la suppression et en indiquant votre code de récupération. N’envoyez ce code que pour une suppression. Nous supprimons le compte puis votre e-mail une fois la demande traitée.',
+        ],
+        [
+          { strong: 'Sans le code' },
+          ' : nous ne pouvons pas vérifier qu’un compte est le vôtre, donc nous ne le supprimons pas. Un nom de client ne constitue pas une preuve.',
+        ],
+        [
+          { strong: 'Ce qui est supprimé' },
+          ' : le compte et tous les enregistrements synchronisés (clients, missions, saisies, factures, réglages), y compris les éléments déjà supprimés dans l’app.',
+        ],
+        [
+          { strong: 'Ce qui reste' },
+          ' : les copies de secours chiffrées pendant environ 30 jours ; les journaux de l’hébergeur pendant 3 jours ; les données de votre téléphone, la sauvegarde Android de votre compte Google et les fichiers que vous avez exportés, qui restent entre vos mains.',
+        ],
+      ],
+      text: 'Sans sauvegarde en ligne, nous ne détenons aucune de ces données : effacez celles du téléphone dans Réglages › Données, ou désinstallez l’app.',
     },
     {
       id: 'kids',
@@ -392,12 +448,14 @@ const fr: Copy = {
     {
       id: 'site',
       title: 'Ce site web',
-      text: 'Ce site n’utilise ni cookies ni analytics. Son hébergeur, GitHub Pages, peut conserver des journaux techniques standard (adresse IP, type de navigateur) à des fins de sécurité, selon sa propre politique.',
+      text: 'Ce site n’utilise ni cookies ni analytics ; seul votre choix de langue est mémorisé dans votre navigateur. Son hébergeur, GitHub Pages, peut conserver des journaux techniques standard (adresse IP, type de navigateur) à des fins de sécurité, selon sa propre politique.',
     },
     {
       id: 'rights',
       title: 'Vos droits',
-      text: 'Selon le RGPD et les lois comparables, vous disposez d’un droit d’accès, de rectification, d’effacement et de portabilité de vos données personnelles. Vous pouvez les exercer directement dans l’app (export, modification, suppression de la sauvegarde). En cas de question ou de souci, contactez-nous ; vous pouvez aussi saisir votre autorité de protection des données (en France, la CNIL).',
+      intro:
+        'Bases légales au sens du RGPD : la sauvegarde en ligne sert à fournir le service que vous demandez (exécution du contrat) ; les journaux et la limitation des abus relèvent de notre intérêt légitime à sécuriser le service.',
+      text: 'Vous disposez d’un droit d’accès, de rectification, d’effacement, de portabilité, de limitation et d’opposition. Vous pouvez exercer la plupart d’entre eux dans l’app (modification, export CSV, suppression de la sauvegarde) ou en écrivant à tessel@yasd.io. Vous pouvez aussi saisir votre autorité de protection des données (en France, la CNIL).',
     },
     {
       id: 'changes',
@@ -407,10 +465,10 @@ const fr: Copy = {
     {
       id: 'contact',
       title: 'Contact',
-      text: 'Une question sur cette politique ou sur votre vie privée ? Ouvrez un ticket :',
+      text: 'Une question sur cette politique ou sur votre vie privée ? Écrivez à YASD. Les demandes reçues par e-mail sont supprimées une fois traitées.',
     },
   ],
-  policyContactLabel: 'Ouvrir un ticket sur GitHub',
+  policyContactLabel: 'Écrire à tessel@yasd.io',
 };
 
 const en: Copy = {
@@ -429,7 +487,7 @@ const en: Copy = {
   heroLine1: 'Your time,',
   heroLine2: 'tile by tile.',
   heroText:
-    'Log each day in one tap, see exactly what to invoice at month end, and keep every mission in one place. No account. Your data stays on your phone.',
+    'Log each day in one tap, see exactly what to invoice at month end, and keep every mission in one place. No account. Your data stays on your phone, online backup is optional.',
   getItOn: 'Get it on',
   playStore: 'Google Play',
   soon: 'soon',
@@ -458,7 +516,7 @@ const en: Copy = {
   stats: [
     { title: '1 tap', text: 'to log a usual day, prefilled from your mission' },
     { title: '3 taps', text: 'to log the month’s invoice, number included' },
-    { title: '0 accounts', text: 'nothing to sign up for, nothing sent to a server' },
+    { title: '0 accounts', text: 'nothing to sign up for, nothing sent to our servers without the optional backup' },
   ],
 
   featuresEyebrow: 'What it does',
@@ -476,7 +534,7 @@ const en: Copy = {
     },
     {
       title: 'Know what to invoice',
-      text: 'Days × rate, VAT included, next invoice number ready. Track unpaid and overdue invoices until they’re paid.',
+      text: 'Days × rate, VAT included, next invoice number ready. Track unpaid invoices until they’re paid.',
     },
     {
       title: 'Two clients at once? Fine.',
@@ -521,7 +579,7 @@ const en: Copy = {
   privacyEyebrow: 'Private by design',
   privacyTitle: 'Your rates and clients are nobody’s business.',
   privacyText:
-    'Tessel stores everything in a database on your phone. No account needed, no tracking. You decide when something leaves the device: by exporting it yourself, or by turning on the optional online backup, which is off by default and protected by a simple recovery code.',
+    'Tessel stores everything in a database on your phone. No account needed, no tracking. Nothing reaches us unless you turn on the optional online backup, which is off by default and protected by a recovery code. You can also export your files, and your phone’s Android backup may include the app’s data.',
   privacyLink: 'Read the privacy policy',
   privacyCards: [
     { title: 'Stored on device', text: 'Local database, works offline' },
@@ -547,7 +605,7 @@ const en: Copy = {
     {
       question: 'What happens if I change phones?',
       answer:
-        'Your data lives on your device. Turn on backup in Settings to get a recovery code, then enter it on the new phone. Otherwise, export a CSV before switching, or rely on Android’s own backup if it’s on.',
+        'Your data lives on your device. Turn on backup in Settings to get a recovery code, then enter it on the new phone. Otherwise, export your CSV files before switching and import them. Android’s own backup, if it’s on, can also bring your data back, but never the recovery code.',
     },
     {
       question: 'Can I track half-days, or hours?',
@@ -571,28 +629,28 @@ const en: Copy = {
 
   policyDocumentTitle: 'Privacy policy — Tessel',
   policyDescription:
-    'Tessel privacy policy: nothing collected, everything stays on your phone unless you turn on the optional backup.',
+    'Tessel privacy policy: what the app keeps on your phone, what the optional backup holds, and how to delete your account and data.',
   policyBack: 'Back to home',
   policyKicker: 'Legal',
   policyTitle: 'Privacy policy',
-  policyEffective: 'Effective 6 November 2026',
+  policyEffective: 'Effective 23 December 2026',
   policyApplies: 'Applies to the Tessel Android app and this website',
   policyOtherLang: 'Version française',
   policySummary: [
     {
       label: 'Collected',
       value: 'Nothing by default',
-      text: 'We receive no data unless you turn on the backup.',
+      text: 'The app sends us nothing unless you turn on the online backup.',
     },
     {
       label: 'Shared',
-      value: 'With no one',
-      text: 'No ads, analytics or third-party SDKs.',
+      value: 'Not sold or shared',
+      text: 'Our host stores the backup on our behalf. No advertising, analytics or crash-reporting SDK.',
     },
     {
       label: 'Stored',
       value: 'On your phone',
-      text: 'Delete it anytime by uninstalling.',
+      text: 'And in the online backup if you turn it on. Uninstalling the app does not delete it.',
     },
   ],
   policyToc: 'On this page',
@@ -600,7 +658,7 @@ const en: Copy = {
     {
       id: 'who',
       title: 'Who we are',
-      text: 'Tessel is developed and published by YASD (“we”, “us”). We are responsible for this policy and for the Tessel app.',
+      text: 'Tessel is developed and published by YASD (“we”, “us”). YASD is the controller of the data processing described here. Contact: tessel@yasd.io.',
     },
     {
       id: 'data',
@@ -609,7 +667,7 @@ const en: Copy = {
       items: [
         [
           { strong: 'Clients and missions' },
-          ' : client names, mission titles, daily rates, VAT rates, start and end dates, usual on-site weekdays, payment terms.',
+          ' : client names and colours, how each client is invoiced, mission titles, daily rates, VAT rates, start and end dates, usual on-site weekdays.',
         ],
         [
           { strong: 'Day entries' },
@@ -617,26 +675,47 @@ const en: Copy = {
         ],
         [
           { strong: 'Invoices' },
-          ' : invoice numbers, issue dates, amounts, and whether they have been paid.',
+          ' : invoice numbers, billed month, issue dates, amounts, VAT rates, and whether they have been paid.',
         ],
         [
           { strong: 'Settings' },
-          ' : language, tracking unit, public-holiday country, fiscal-year start.',
+          ' : language, tracking unit, public-holiday country, fiscal-year start and reminder preferences.',
         ],
       ],
-      text: 'This data never leaves your device unless you export it yourself or turn on the online backup described below.',
+      text: 'This data stays on your device unless you export it, turn on the online backup, or your phone’s Android backup copies it (see below).',
     },
     {
       id: 'backup-sync',
       title: 'Optional backup and sync',
       intro: 'Online backup is off by default. If you turn it on in Settings › Backup & sync:',
       items: [
-        'An account is created with no email or password. It is identified by a recovery code that the app shows you and keeps in your device’s secure keychain. On the server, this code is stored only as a hash.',
-        'Your clients, missions, day entries, invoices and settings are sent to our server so they can be restored on another phone. No other data is transmitted.',
+        'An account is created with no name, email or password. It is identified by a recovery code that the app shows you and keeps in your device’s secure keychain. On the server, this code is stored only as a hash.',
+        'The server holds: a random account id, its creation date, the hashed code, your clients, missions, day entries with their notes, invoices and settings (reminders are not synced), and the change and deletion dates that sync needs.',
+        'The app also sends your recovery code to open or renew a session, change the code or delete the backup, and a session token. As with any connection, the server sees your IP address and the type of client used.',
+        'Traffic with the server is encrypted in transit (HTTPS). The backup is not end-to-end encrypted: as the operator, we are technically able to read its content.',
+        'An item you delete in the app (entry, mission, invoice…) stays in the online backup, marked as deleted, until you delete that backup.',
+        'The backup is kept until you delete it: it does not expire after inactivity.',
         'Without your recovery code, we cannot restore access to your backup.',
-        'You can delete the online backup at any time from the app: every synced copy is then erased from the server, and the data on your phone is kept.',
       ],
-      text: 'We use this data only to provide backup and sync. We don’t sell, rent or share it.',
+      text: 'We use this data only to provide backup and sync. We don’t sell or rent it.',
+    },
+    {
+      id: 'hosting',
+      title: 'Hosting, logs and safety copies',
+      items: [
+        [
+          { strong: 'Host' },
+          ' : the server and its database are hosted by Railway, acting as our processor, in Western Europe.',
+        ],
+        [
+          { strong: 'Technical logs' },
+          ' : Railway records the IP address and client type of each request and keeps them for 3 days on our current plan. The IP address is also used to limit abuse. Our server writes no per-request log.',
+        ],
+        [
+          { strong: 'Safety copies' },
+          ' : the server database is copied every day, encrypted, to storage that we run ourselves. These copies are kept for about 30 days.',
+        ],
+      ],
     },
     {
       id: 'not',
@@ -644,30 +723,62 @@ const en: Copy = {
       items: [
         'No account, email address or password is required to use the app.',
         'No advertising, and no advertising identifiers are used.',
-        'No analytics, crash-reporting or tracking tools are included.',
-        'We don’t sell, rent or share your data with anyone.',
+        'No advertising, analytics or crash-reporting SDK, and no tracking.',
+        'We don’t sell or rent your data, and we don’t share it for anything beyond the hosting described above.',
         'Public holidays are calculated on the device; no network request is made for them.',
       ],
     },
     {
       id: 'export',
       title: 'Exports & sharing',
-      text: 'You can export your entries as a CSV file or a timesheet PDF. Exports are created on your device and handed to Android’s share sheet. Where the file goes next (email, Google Drive, another app) is your choice, and that destination’s own privacy policy applies.',
+      text: 'You can export your data as three CSV files, or a PDF statement. Exports are created on your device, then saved to the folder you choose or handed to Android’s share sheet. Where the file goes next (email, Google Drive, another app) is your choice, and that destination’s own privacy policy applies. The app only reads the files you choose to import.',
     },
     {
       id: 'device-backup',
       title: 'Android backups',
-      text: 'If Android backup is turned on in your phone’s settings, Android may include Tessel’s data in your Google account backup so it can be restored on a new device. This is managed by Google and can be turned off in Settings › System › Backup.',
+      items: [
+        'If Android backup is turned on in your phone, Android may copy Tessel’s data and settings to your Google account backup, or transfer them to a new device. This is managed by Google and can be turned off in your phone’s backup settings.',
+        'It never contains the recovery code or the session token.',
+        'On a new phone, if you used the online backup, enter your code with “Restore from a recovery code” to reconnect to it. “Turn on backup” would create a second account and leave the old one on the server.',
+      ],
     },
     {
       id: 'perms',
       title: 'Permissions',
-      text: 'Tessel requests no special permissions. It does not access your location, contacts, camera, microphone or files beyond those you choose to share.',
+      text: 'Tessel uses Internet and network state access for the online backup, notifications (asked when you turn a reminder on) and start-up of the phone to reschedule those reminders. Reminders are created on the device: no server sends them. The app does not access your location, contacts, camera or microphone.',
     },
     {
       id: 'delete',
-      title: 'Deleting your data',
-      text: 'You are in control. You can delete individual entries, missions and invoices in the app, delete the online backup from Settings, or uninstall the app, which removes all of its local data.',
+      title: 'Delete your account and data',
+      intro:
+        'Your Tessel “account” is the online backup. Uninstalling the app, “Stop syncing on this phone” and erasing only this phone do not delete it.',
+      items: [
+        [
+          { strong: 'In the app' },
+          ' : open Settings › Backup & sync, tap “Delete online backup” and confirm. The data on the phone is kept. If the phone is no longer syncing, first use “Restore from a recovery code”.',
+        ],
+        [
+          { strong: 'Everything at once' },
+          ' : Settings › Data › “Erase the data on this phone”, then “Erase phone and online backup”.',
+        ],
+        [
+          { strong: 'Without the app' },
+          ' : email tessel@yasd.io, ask for deletion and give your recovery code. Only send that code for a deletion. We delete the account, then your email once the request is handled.',
+        ],
+        [
+          { strong: 'Without the code' },
+          ' : we cannot verify that an account is yours, so we do not delete it. A client name is not proof.',
+        ],
+        [
+          { strong: 'What is deleted' },
+          ' : the account and every synced record (clients, missions, day entries, invoices, settings), including items you had already deleted in the app.',
+        ],
+        [
+          { strong: 'What remains' },
+          ' : encrypted safety copies for about 30 days; the host’s logs for 3 days; the data on your phone, the Android backup in your Google account and the files you exported, which stay in your hands.',
+        ],
+      ],
+      text: 'Without the online backup, we hold none of this data: erase what is on the phone in Settings › Data, or uninstall the app.',
     },
     {
       id: 'kids',
@@ -677,12 +788,14 @@ const en: Copy = {
     {
       id: 'site',
       title: 'This website',
-      text: 'This website uses no cookies and no analytics. Our hosting provider, GitHub Pages, may keep standard technical logs (such as IP address and browser type) for security, under its own policy.',
+      text: 'This website uses no cookies and no analytics; only your language choice is remembered in your browser. Our hosting provider, GitHub Pages, may keep standard technical logs (such as IP address and browser type) for security, under its own policy.',
     },
     {
       id: 'rights',
       title: 'Your rights',
-      text: 'Under the GDPR and similar laws, you have the right to access, correct, delete and export your personal data. You can exercise these rights directly in the app (export, edit, delete the backup). If you have a question or a concern, contact us; you may also lodge a complaint with your data protection authority (in France, the CNIL).',
+      intro:
+        'Legal bases under the GDPR: the online backup is there to provide the service you ask for (performance of a contract); logs and abuse limiting rest on our legitimate interest in keeping the service secure.',
+      text: 'You have the right to access, correct, delete and export your personal data, and to restrict or object to its processing. You can exercise most of these in the app (edit, CSV export, delete the backup) or by writing to tessel@yasd.io. You may also lodge a complaint with your data protection authority (in France, the CNIL).',
     },
     {
       id: 'changes',
@@ -692,10 +805,10 @@ const en: Copy = {
     {
       id: 'contact',
       title: 'Contact',
-      text: 'Questions about this policy or your privacy? Open an issue:',
+      text: 'Questions about this policy or your privacy? Write to YASD. Requests received by email are deleted once handled.',
     },
   ],
-  policyContactLabel: 'Open an issue on GitHub',
+  policyContactLabel: 'Write to tessel@yasd.io',
 };
 
 const COPY: Record<Lang, Copy> = { fr, en };

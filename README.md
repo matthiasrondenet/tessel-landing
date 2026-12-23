@@ -19,8 +19,8 @@ npm run build
 ## Things to fill in
 
 - **Google Play link:** `PLAY_STORE_URL` in `src/constants.ts`. While empty, the store button reads "coming soon" and is not clickable.
-- **Contact:** `ISSUES_URL` in `src/constants.ts` (GitHub issues of this repo, no e-mail published).
-- **Privacy policy:** review `src/i18n.tsx` (`policyBlocks`) before publishing. It describes the optional backup/sync (recovery code, data sent to the server) as implemented in the app.
+- **Contact:** `CONTACT_EMAIL` in `src/constants.ts` (`tessel@yasd.io`), used by every contact link and the account deletion path.
+- **Privacy policy:** review `src/i18n.tsx` (`policyBlocks`) before publishing. It describes the app, the API and the hosting as they are (backup, deletion, retention, logs): update it when any of them changes. `/privacy/#delete` is the account deletion URL declared on Google Play, so keep that id.
 
 ## Deploy
 

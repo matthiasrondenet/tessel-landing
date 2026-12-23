@@ -18,7 +18,7 @@ import {
   UserCircleMinusIcon,
 } from '@phosphor-icons/react';
 import type { Icon } from '@phosphor-icons/react';
-import { BASE, ISSUES_URL } from '../constants.ts';
+import { BASE, CONTACT_EMAIL } from '../constants.ts';
 import { useI18n } from '../i18n.tsx';
 import { Layout } from './Layout.tsx';
 import { Logo } from './Logo.tsx';
@@ -218,7 +218,7 @@ export const Home: React.FC = () => {
               <span className="kicker">{t.faqEyebrow}</span>
               <h2>{t.faqTitle}</h2>
               <p>
-                {t.faqMore} <a href={ISSUES_URL}>{t.faqContact}</a>.
+                {t.faqMore} <a href={`mailto:${CONTACT_EMAIL}`}>{t.faqContact}</a>.
               </p>
             </div>
             <div className="faq__list">
